@@ -1,0 +1,26 @@
+# EventFlow Docker Setup
+
+## docker-compose.yml
+version: '3.8'
+services:
+  eventflow:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - JWT_SECRET=${JWT_SECRET}
+      - DB_PATH=/data/eventflow.db
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - EMAIL_FROM=${EMAIL_FROM}
+    volumes:
+      - eventflow_data:/data
+      - eventflow_uploads:/app/backend/uploads
+
+volumes:
+  eventflow_data:
+  eventflow_uploads:
